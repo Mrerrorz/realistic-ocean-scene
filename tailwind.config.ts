@@ -51,6 +51,23 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        /* Ocean depth zones */
+        ocean: {
+          surface: "hsl(var(--ocean-surface))",
+          shallow: "hsl(var(--ocean-shallow))",
+          mid: "hsl(var(--ocean-mid))",
+          deep: "hsl(var(--ocean-deep))",
+          abyss: "hsl(var(--ocean-abyss))",
+        },
+        /* Bioluminescent colors */
+        biolum: {
+          teal: "hsl(var(--biolum-teal))",
+          cyan: "hsl(var(--biolum-cyan))",
+          purple: "hsl(var(--biolum-purple))",
+          green: "hsl(var(--biolum-green))",
+          blue: "hsl(var(--biolum-blue))",
+          coral: "hsl(var(--biolum-coral))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -83,8 +100,8 @@ export default {
           "100%": { transform: "translateX(0)", opacity: "1" },
         },
         "glow-pulse": {
-          "0%, 100%": { boxShadow: "0 0 20px hsl(189 100% 42% / 0.3)" },
-          "50%": { boxShadow: "0 0 40px hsl(189 100% 42% / 0.6)" },
+          "0%, 100%": { boxShadow: "0 0 20px hsl(189 100% 50% / 0.3)" },
+          "50%": { boxShadow: "0 0 40px hsl(189 100% 50% / 0.6), 0 0 80px hsl(189 100% 50% / 0.3)" },
         },
         "float": {
           "0%, 100%": { transform: "translateY(0px)" },
@@ -93,6 +110,38 @@ export default {
         "marquee": {
           "0%": { transform: "translateX(0%)" },
           "100%": { transform: "translateX(-50%)" },
+        },
+        "bubble-rise": {
+          "0%":   { transform: "translateY(0) scale(1)",    opacity: "0.55" },
+          "100%": { transform: "translateY(-70px) scale(0.8)", opacity: "0" },
+        },
+        "bio-pulse": {
+          "0%, 100%": { opacity: "0.15", filter: "blur(3px)" },
+          "50%": { opacity: "1", filter: "blur(0)" },
+        },
+        "ink-bloom": {
+          "0%":   { clipPath: "circle(0% at 50% 50%)",   opacity: "0" },
+          "100%": { clipPath: "circle(150% at 50% 50%)", opacity: "1" },
+        },
+        "water-ripple": {
+          "0%":   { transform: "scale(1)",   opacity: "0.8" },
+          "100%": { transform: "scale(3)",   opacity: "0" },
+        },
+        "biolum-glow": {
+          "0%, 100%": { boxShadow: "0 0 15px hsl(189 100% 50% / 0.15)" },
+          "50%":      { boxShadow: "0 0 40px hsl(189 100% 50% / 0.5), 0 0 80px hsl(189 100% 50% / 0.2)" },
+        },
+        "sonar-ping": {
+          "0%":   { transform: "scale(0.7)", opacity: "1" },
+          "100%": { transform: "scale(2)",   opacity: "0" },
+        },
+        "depth-fall": {
+          "0%":   { opacity: "0", transform: "translateY(-25px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        "shimmer": {
+          "0%, 100%": { backgroundPosition: "0% 50%" },
+          "50%":      { backgroundPosition: "100% 50%" },
         },
       },
       animation: {
@@ -105,6 +154,14 @@ export default {
         "glow-pulse": "glow-pulse 3s ease-in-out infinite",
         "float": "float 6s ease-in-out infinite",
         "marquee": "marquee 40s linear infinite",
+        "bubble-rise": "bubble-rise 4s ease-in-out infinite",
+        "bio-pulse": "bio-pulse 3s ease-in-out infinite",
+        "ink-bloom": "ink-bloom 0.9s cubic-bezier(0.4,0,0.2,1) forwards",
+        "water-ripple": "water-ripple 0.7s ease-out forwards",
+        "biolum-glow": "biolum-glow 3s ease-in-out infinite",
+        "sonar-ping": "sonar-ping 2s ease-out infinite",
+        "depth-fall": "depth-fall 0.7s ease-out forwards",
+        "shimmer": "shimmer 3s linear infinite",
       },
     },
   },

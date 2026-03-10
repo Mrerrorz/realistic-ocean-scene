@@ -1,42 +1,51 @@
 import { Outlet, useLocation } from "react-router-dom";
 import Navigation from "@/components/Navigation";
-import BackgroundController from "@/components/BackgroundController";
 import Footer from "@/components/Footer";
 import { DepthProvider } from "@/context/DepthProvider";
-import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Eye, EyeOff } from "lucide-react";
+import { useEffect, Component, ReactNode } from "react";
+import { useLenis } from "@/hooks/useLenis";
+import OceanCanvas from "@/components/ocean/OceanCanvas";
+import CursorRipple from "@/components/ocean/CursorRipple";
+import DepthMeter from "@/components/ui/DepthMeter";
 
-type DepthToken = "depth-0" | "depth-1" | "depth-2" | "depth-3";
+// Prevents WebGL/R3F errors from crashing the whole page
+class CanvasErrorBoundary extends Component<{ children: ReactNode }, { crashed: boolean }> {
+  state = { crashed: false };
+  static getDerivedStateFromError() { return { crashed: true }; }
+  componentDidCatch(err: Error) { console.warn("[OceanCanvas] WebGL error caught:", err.message); }
+  render() { return this.state.crashed ? null : this.props.children; }
+}
+
+const OceanLayout = () => {
+    useLenis();
+    return null;
+};
 
 const MainLayout = () => {
     const { pathname } = useLocation();
-    const [reducedMotion, setReducedMotion] = useState(false);
 
-    // Scroll to top on route change
     useEffect(() => {
         window.scrollTo(0, 0);
     }, [pathname]);
 
-    // Determine Depth Token based on route
-    const getDepthToken = (): DepthToken => {
-        if (pathname === "/") return "depth-0"; // Home - High Motion
-        if (pathname === "/services" || pathname === "/work") return "depth-1"; // Overview - Medium
-        if (pathname === "/start-project") return "depth-3"; // Form - Minimal
-        return "depth-2"; // Detail pages - Low
-    };
-
-    const depthToken = getDepthToken();
+    const isHome = pathname === "/";
 
     return (
         <DepthProvider>
-            <div className="min-h-screen flex flex-col relative">
-                <BackgroundController
-                    particleDensity={1}
-                    depthToken={depthToken}
-                    reducedMotion={reducedMotion}
-                />
+            {/* Smooth scroll */}
+            <OceanLayout />
 
+            {/* Custom cursor — desktop only */}
+            <CursorRipple />
+
+            {/* Fixed fullscreen Three.js ocean (home page only) */}
+            {isHome && (
+                <CanvasErrorBoundary>
+                    <OceanCanvas />
+                </CanvasErrorBoundary>
+            )}
+
+            <div className="relative z-10 min-h-screen flex flex-col">
                 <Navigation />
 
                 <main className="flex-grow">
@@ -44,22 +53,13 @@ const MainLayout = () => {
                 </main>
 
                 <Footer />
-
-                {/* Reduced Motion Toggle - Fixed Bottom Left */}
-                <div className="fixed bottom-4 left-4 z-50">
-                    <Button
-                        variant="outline"
-                        size="icon"
-                        className="rounded-full bg-background/50 backdrop-blur-md border-primary/20 hover:bg-background/80"
-                        onClick={() => setReducedMotion(!reducedMotion)}
-                        title={reducedMotion ? "Enable Motion" : "Reduce Motion"}
-                    >
-                        {reducedMotion ? <EyeOff className="w-4 h-4 text-muted-foreground" /> : <Eye className="w-4 h-4 text-primary" />}
-                    </Button>
-                </div>
             </div>
+
+            {/* Right-side depth meter (home page only) */}
+            {isHome && <DepthMeter />}
         </DepthProvider>
     );
 };
 
 export default MainLayout;
+
