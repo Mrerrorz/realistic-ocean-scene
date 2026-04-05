@@ -9,6 +9,7 @@ import { GlowingEffectDemo } from "./components/demo/glowing-effect-demo";
 import NotFound from "./pages/NotFound";
 
 import MainLayout from "./components/MainLayout";
+import AppPerformanceTracker from "./components/performance/AppPerformanceTracker";
 
 // Lazy load pages
 const Work = lazy(() => import("./pages/Work"));
@@ -25,6 +26,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <AppPerformanceTracker />
         <Routes>
           <Route element={<MainLayout />}>
             <Route path="/" element={<Index />} />

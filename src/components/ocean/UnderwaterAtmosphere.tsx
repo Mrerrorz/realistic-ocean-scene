@@ -5,12 +5,12 @@ import { useDepth } from "@/context/DepthProvider";
 
 // Depth-keyed background colors: [depth, color]
 const BG_STOPS: [number, THREE.Color][] = [
-  [0.00, new THREE.Color("#0e4d6c")], // surface — bright teal
-  [0.15, new THREE.Color("#0a3550")], // shallow reef
-  [0.30, new THREE.Color("#071a2e")], // mid-depth
-  [0.55, new THREE.Color("#050f1a")], // deep ocean
-  [0.75, new THREE.Color("#040d14")], // abyss
-  [1.00, new THREE.Color("#020609")], // ocean floor
+  [0.00, new THREE.Color("#1a4a5e")], // surface — muted blue-green
+  [0.15, new THREE.Color("#13394d")], // shallow reef
+  [0.30, new THREE.Color("#0d2838")], // mid-depth
+  [0.55, new THREE.Color("#081a27")], // deep ocean
+  [0.75, new THREE.Color("#06121c")], // abyss
+  [1.00, new THREE.Color("#040b12")], // ocean floor
 ];
 
 function lerpBgColor(depth: number): THREE.Color {
@@ -28,15 +28,15 @@ function lerpBgColor(depth: number): THREE.Color {
 export default function UnderwaterAtmosphere() {
   const { scene } = useThree();
   const { depthRef } = useDepth();
-  const fogRef = useRef(new THREE.FogExp2("#0e4d6c", 0.04));
+  const fogRef = useRef(new THREE.FogExp2("#1a4a5e", 0.026));
 
   useEffect(() => {
     scene.fog = fogRef.current;
-    scene.background = new THREE.Color("#0e4d6c");
+    scene.background = new THREE.Color("#1a4a5e");
     return () => {
       // Reset to initial ocean color rather than null to avoid black flash
       scene.fog = null;
-      scene.background = new THREE.Color("#0e4d6c");
+      scene.background = new THREE.Color("#1a4a5e");
     };
   }, [scene]);
 
@@ -45,15 +45,15 @@ export default function UnderwaterAtmosphere() {
     const target = lerpBgColor(d);
 
     if (scene.background instanceof THREE.Color) {
-      scene.background.lerp(target, 0.04);
+      scene.background.lerp(target, 0.025);
     }
     if (fogRef.current) {
-      fogRef.current.color.lerp(target, 0.04);
+      fogRef.current.color.lerp(target, 0.025);
       // Fog density: sparse at surface, thick in abyss
       fogRef.current.density = THREE.MathUtils.lerp(
         fogRef.current.density,
-        THREE.MathUtils.lerp(0.035, 0.16, d),
-        0.03
+        THREE.MathUtils.lerp(0.022, 0.11, d),
+        0.025
       );
     }
   });
