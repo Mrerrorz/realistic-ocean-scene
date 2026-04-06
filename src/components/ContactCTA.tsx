@@ -21,9 +21,9 @@ const ContactCTA = () => {
 
   return (
     <section id="contact" className="py-28 md:py-40 relative overflow-hidden">
-      {/* Abyss floor gradient */}
+      {/* Subtle abyss tint — keep transparent so octopus shows through */}
       <div className="absolute inset-0 z-0 pointer-events-none"
-        style={{ background: "radial-gradient(ellipse 80% 60% at 50% 100%, hsl(265 80% 8% / 0.7) 0%, transparent 70%)" }}
+        style={{ background: "radial-gradient(ellipse 80% 60% at 50% 100%, hsl(265 80% 8% / 0.25) 0%, transparent 70%)" }}
       />
       {/* Coral pillar decorations */}
       <div className="absolute left-0 bottom-0 w-40 h-80 pointer-events-none opacity-20"

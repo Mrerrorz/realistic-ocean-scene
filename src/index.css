@@ -88,6 +88,13 @@ All colors MUST be HSL.
     /* scroll-behavior: smooth is intentionally omitted — Lenis handles smooth scroll */
   }
 
+  /* Hide OS cursor on desktop when custom blob cursor is active */
+  @media (pointer: fine) {
+    *, *::before, *::after {
+      cursor: none !important;
+    }
+  }
+
   h1,
   h2,
   h3,
@@ -286,6 +293,18 @@ All colors MUST be HSL.
     backdrop-filter: blur(32px);
     border: 1px solid hsl(189 100% 50% / 0.18);
   }
+  /* ─── Underwater content glass panel (Zone content overlays) ─── */
+  .glass-panel {
+    background: hsl(213 85% 4% / 0.55);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+    border: 1px solid hsl(189 100% 50% / 0.12);
+    border-radius: 1rem;
+    box-shadow:
+      0 8px 32px hsl(213 85% 2% / 0.6),
+      inset 0 1px 0 hsl(200 50% 90% / 0.06);
+  }
+
   .glass-reef {
     background: hsl(197 60% 12% / 0.45);
     -webkit-backdrop-filter: blur(20px);

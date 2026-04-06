@@ -4,51 +4,39 @@ import { motion, useTransform } from "framer-motion";
 import { useDepth } from "@/context/DepthProvider";
 import { Link } from "react-router-dom";
 
-// Pre-calculated bubble configs — stable values, not recalculated on each render
-const BUBBLES = [
-  { size: 8,  delay: 0,   x: 15, travel: 440 },
-  { size: 14, delay: 1.2, x: 35, travel: 510 },
-  { size: 6,  delay: 2.5, x: 55, travel: 380 },
-  { size: 10, delay: 0.7, x: 72, travel: 460 },
-  { size: 5,  delay: 3.1, x: 85, travel: 490 },
-  { size: 12, delay: 1.8, x: 22, travel: 420 },
-];
-
-// Decorative animated bubble
-const Bubble = ({ size, delay, x, travel }: { size: number; delay: number; x: number; travel: number }) => (
-  <motion.div
-    className="absolute rounded-full border border-biolum-teal/30 bg-biolum-teal/5 pointer-events-none"
-    style={{ width: size, height: size, left: `${x}%`, bottom: "10%" }}
-    animate={{ y: [0, -travel], opacity: [0, 0.6, 0] }}
-    transition={{ duration: 4 + delay * 0.4, delay, repeat: Infinity, ease: "easeOut" }}
-  />
-);
-
 const Hero = () => {
-  const { depth } = useDepth();
+  const { depth, scrollYProgress } = useDepth();
 
-  // Content fades / rises as user scrolls away
-  const textOpacity = useTransform(depth, [0, 0.22], [1, 0]);
-  const parallaxY   = useTransform(depth, [0, 0.22], [0, 55]);
+  // Hero content fades and rises as user begins to dive
+  const textOpacity = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
+  const parallaxY   = useTransform(scrollYProgress, [0, 0.08], [0, 40]);
 
   return (
     <section
       id="home"
-      className="relative min-h-[100dvh] w-full flex items-center justify-center overflow-hidden"
+      className="relative w-full h-[100dvh] flex items-center justify-center overflow-hidden"
     >
-      {/* Translucent caustic shimmer — sits on top of R3F canvas */}
+      {/* Warm island sun glow */}
       <div
         className="absolute inset-0 z-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 70% 50% at 50% 30%, hsl(189 100% 50% / 0.05) 0%, transparent 70%)",
+            "radial-gradient(ellipse 60% 35% at 50% 10%, hsl(45 100% 70% / 0.12) 0%, transparent 70%), radial-gradient(ellipse 80% 50% at 50% 100%, hsl(197 70% 30% / 0.25) 0%, transparent 70%)",
         }}
       />
 
-      {/* Rising bubbles decor */}
-      {BUBBLES.map((b, i) => (
-        <Bubble key={i} {...b} />
-      ))}
+      {/* Horizon shimmer line */}
+      <div
+        className="absolute pointer-events-none"
+        style={{
+          bottom: "42%",
+          left: 0,
+          right: 0,
+          height: "1px",
+          background: "linear-gradient(90deg, transparent 0%, hsl(197 80% 65% / 0.3) 30%, hsl(45 100% 80% / 0.5) 50%, hsl(197 80% 65% / 0.3) 70%, transparent 100%)",
+          filter: "blur(0.5px)",
+        }}
+      />
 
       {/* Main content */}
       <motion.div
@@ -65,7 +53,6 @@ const Hero = () => {
             transition={{ duration: 0.7, delay: 0.1 }}
           >
             <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full glass-ocean border-biolum/15">
-              {/* Mini octopus SVG */}
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <ellipse cx="8" cy="6" rx="4" ry="5" fill="#1a0530" stroke="#00d4ff" strokeWidth="0.7"/>
                 <circle cx="6.2" cy="5" r="1" fill="#00d4ff"/>
@@ -141,13 +128,14 @@ const Hero = () => {
             transition={{ duration: 0.8, delay: 0.5 }}
           >
             <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="relative group">
-              {/* Glow halo */}
               <div className="absolute -inset-1 rounded-full bg-biolum-teal/20 blur-xl group-hover:bg-biolum-teal/35 transition-all duration-500" />
               <Button
                 asChild
                 size="lg"
                 className="relative bg-biolum-teal text-background hover:bg-biolum-cyan font-semibold px-8 py-6 rounded-full text-base"
                 style={{ boxShadow: "0 0 24px hsl(189 100% 50% / 0.35)" }}
+                data-magnetic
+                data-hover-text="Go"
               >
                 <Link to="/start-project">
                   <span>Start Your Project</span>
@@ -162,43 +150,52 @@ const Hero = () => {
                 size="lg"
                 variant="outline"
                 className="border-biolum-teal/35 text-foreground/70 hover:text-biolum-teal hover:border-biolum-teal/60 hover:bg-biolum-teal/5 px-8 py-6 rounded-full text-base backdrop-blur-sm"
+                data-magnetic
+                data-hover-text="View"
               >
                 <Link to="/work">View Our Work</Link>
               </Button>
             </motion.div>
           </motion.div>
 
-          {/* Stats bar */}
+          {/* Stats — glass pill */}
           <motion.div
-            className="mt-24 pt-10 border-t border-biolum-teal/10 grid grid-cols-2 lg:grid-cols-4 gap-8 max-w-3xl mx-auto"
+            className="mt-20 mx-auto max-w-3xl rounded-2xl px-8 py-6"
+            style={{
+              background: "hsl(213 85% 4% / 0.4)",
+              backdropFilter: "blur(14px)",
+              border: "1px solid hsl(189 100% 50% / 0.10)",
+            }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.9 }}
           >
-            {[
-              { label: "Projects Delivered", value: "150+" },
-              { label: "Client Satisfaction", value: "99%" },
-              { label: "Global Partners",     value: "50+" },
-              { label: "Industry Awards",     value: "12" },
-            ].map((stat, i) => (
-              <div key={i} className="text-center group">
-                <div
-                  className="text-3xl font-heading font-semibold text-biolum-teal mb-2 transition-all duration-300 group-hover:scale-110 inline-block"
-                  style={{ textShadow: "0 0 20px hsl(189 100% 50% / 0.5)" }}
-                >
-                  {stat.value}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+              {[
+                { label: "Projects Delivered", value: "150+" },
+                { label: "Client Satisfaction", value: "99%" },
+                { label: "Global Partners",     value: "50+" },
+                { label: "Industry Awards",     value: "12" },
+              ].map((stat, i) => (
+                <div key={i} className="text-center group">
+                  <div
+                    className="text-3xl font-heading font-semibold text-biolum-teal mb-2 transition-all duration-300 group-hover:scale-110 inline-block"
+                    style={{ textShadow: "0 0 20px hsl(189 100% 50% / 0.5)" }}
+                  >
+                    {stat.value}
+                  </div>
+                  <div className="text-xs text-foreground/40 uppercase tracking-widest">{stat.label}</div>
                 </div>
-                <div className="text-xs text-foreground/40 uppercase tracking-widest">{stat.label}</div>
-              </div>
-            ))}
+              ))}
+            </div>
           </motion.div>
         </div>
       </motion.div>
 
-      {/* Scroll indicator — bubble floating up */}
+      {/* Scroll indicator */}
       <motion.div
         className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3"
-        style={{ opacity: useTransform(depth, [0, 0.12], [1, 0]) }}
+        style={{ opacity: useTransform(scrollYProgress, [0, 0.06], [1, 0]) }}
       >
         <span className="text-[9px] uppercase tracking-[0.35em] text-biolum-teal/50">Dive In</span>
         <motion.div

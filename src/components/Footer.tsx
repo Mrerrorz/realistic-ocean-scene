@@ -50,11 +50,12 @@ const Footer = () => {
 
   return (
     <footer className="relative overflow-hidden border-t border-white/5">
-      {/* Sandy abyss floor gradient */}
+      {/* Fully transparent — the 3D octopus tentacles show through from below.
+          Only a very subtle bottom fade so text stays legible. */}
       <div className="absolute inset-0 z-0 pointer-events-none"
-        style={{ background: "linear-gradient(to bottom, hsl(213 88% 3%), hsl(213 85% 2%))" }}
+        style={{ background: "linear-gradient(to bottom, transparent 0%, hsl(213 88% 3% / 0.55) 40%, hsl(213 85% 4% / 0.85) 100%)" }}
       />
-      {/* Subtle biolum glow at very bottom */}
+      {/* Biolum glow at very bottom */}
       <div className="absolute bottom-0 inset-x-0 h-px"
         style={{ background: "linear-gradient(90deg, transparent, hsl(189 100% 50% / 0.15), transparent)" }}
       />

@@ -20,8 +20,12 @@ export default defineConfig(({ mode }) => ({
       output: {
         manualChunks: {
           // Vendor chunks for better caching
-          "react-vendor": ["react", "react-dom", "react-router-dom"],
+          "react-vendor":  ["react", "react-dom", "react-router-dom"],
           "framer-motion": ["framer-motion"],
+          // Three.js core — deferred so it doesn't block FCP
+          "three-core":    ["three", "@react-three/fiber"],
+          // Drei helpers + post-processing — lazy-loaded 3D components pull these in
+          "three-addons":  ["@react-three/drei", "@react-three/postprocessing", "postprocessing"],
           "ui-vendor": [
             "@radix-ui/react-accordion",
             "@radix-ui/react-dialog",
@@ -49,6 +53,9 @@ export default defineConfig(({ mode }) => ({
       "react-dom",
       "react-router-dom",
       "framer-motion",
+      "three",
+      "@react-three/fiber",
+      "@react-three/drei",
       "lottie-react",
     ],
   },
